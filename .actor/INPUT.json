@@ -1,0 +1,47 @@
+{
+  "title": "Amazon Scraper Input",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "search",
+        "product",
+        "reviews"
+      ],
+      "title": "Mode",
+      "description": "What to scrape: search results, product details, or reviews",
+      "editor": "select"
+    },
+    "query": {
+      "type": "string",
+      "title": "Search Query",
+      "description": "Search keyword (for search mode)",
+      "editor": "textfield"
+    },
+    "asin": {
+      "type": "string",
+      "title": "ASIN",
+      "description": "Amazon product ID (for product/reviews mode)",
+      "editor": "textfield"
+    },
+    "domain": {
+      "type": "string",
+      "title": "Amazon Domain",
+      "description": "com, co.uk, de, fr, ca, etc.",
+      "default": "com",
+      "editor": "textfield"
+    },
+    "limit": {
+      "type": "integer",
+      "title": "Limit",
+      "description": "Max results",
+      "default": 20,
+      "editor": "number"
+    }
+  },
+  "required": [
+    "mode"
+  ],
+  "schemaVersion": 1
+}

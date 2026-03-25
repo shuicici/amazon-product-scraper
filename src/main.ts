@@ -41,7 +41,7 @@ async function main() {
             const results: any[] = [];
             
             if (mode === 'search') {
-                const items = await page.evaluate(() => {
+                const items = await page.evaluate((currentDomain) => {
                     const products: any[] = [];
                     const cards = document.querySelectorAll('[data-component-type="s-search-results"] .s-result-item');
                     
@@ -61,12 +61,12 @@ async function main() {
                                 rating: ratingEl?.textContent?.trim(),
                                 reviews: reviewsEl?.textContent?.trim(),
                                 image: imgEl?.getAttribute('src'),
-                                url: `https://www.amazon.${domain}/dp/${asinEl}`
+                                url: `https://www.amazon.${currentDomain}/dp/${asinEl}`
                             });
                         }
                     });
                     return products;
-                });
+                }, domain);
                 results.push(...items.slice(0, limit));
             }
             else if (mode === 'product') {

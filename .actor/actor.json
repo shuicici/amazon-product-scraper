@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "amazon-product-scraper",
+  "version": "1.0",
+  "title": "Amazon Product Scraper",
+  "description": "Extract Amazon products, prices, and reviews",
+  "categories": [
+    "E-commerce",
+    "Business Data",
+    "Marketing"
+  ],
+  "inputSchema": "INPUT.json",
+  "isPublic": true,
+  "isCloud": true,
+  "isAnonymous": false
+}
